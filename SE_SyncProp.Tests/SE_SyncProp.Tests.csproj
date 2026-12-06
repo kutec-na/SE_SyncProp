@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+	<!-- Testlauf gegen ein laufendes Solid Edge: jede Eigenschaft einzeln Original → Kopie übertragen und prüfen -->
+	<PropertyGroup>
+		<OutputType>Exe</OutputType>
+		<TargetFramework>net9.0-windows10.0.26100.0</TargetFramework>
+		<UseWindowsForms>true</UseWindowsForms>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<Nullable>enable</Nullable>
+		<PlatformTarget>x64</PlatformTarget>
+		<RootNamespace>SE_SyncProp.Tests</RootNamespace>
+		<AssemblyName>SE_SyncProp.Tests</AssemblyName>
+		<Deterministic>true</Deterministic>
+		<PathMap>$(MSBuildProjectDirectory)=.</PathMap>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\SE_SyncProp.csproj" />
+		<PackageReference Include="SolidEdge.Community.Net9" Version="1.0.1" />
+	</ItemGroup>
+
+</Project>

@@ -1,0 +1,18 @@
+bin/
+obj/
+bak/
+publish/
+release/
+.vs/
+*.user
+
+# Testdokumente, Testberichte und -protokolle werden nicht veröffentlicht
+test/
+
+# lokale Arbeitsnotizen
+prompt.md
+
+# lokale Einstellungen und Protokoll
+SE_SyncProp.config.json
+SE_SyncProp.settings.json
+SE_SyncProp.log

@@ -1,0 +1,42 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<OutputType>WinExe</OutputType>
+		<TargetFramework>net9.0-windows10.0.26100.0</TargetFramework>
+		<UseWindowsForms>true</UseWindowsForms>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<Nullable>enable</Nullable>
+		<PlatformTarget>x64</PlatformTarget>
+		<RootNamespace>SE_SyncProp</RootNamespace>
+		<AssemblyName>SE_SyncProp</AssemblyName>
+		<Product>SE_SyncProp</Product>
+		<Version>1.3.1</Version>
+		<ApplicationIcon>SE_SyncProp.ico</ApplicationIcon>
+		<!-- keine lokalen Pfade in die Binärdateien schreiben -->
+		<Deterministic>true</Deterministic>
+		<PathMap>$(MSBuildProjectDirectory)=.</PathMap>
+		<Description>Solid Edge Makro: Dateieinstellungen, Hintergrundblätter und Blöcke zwischen Dokumenten synchronisieren</Description>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<PackageReference Include="SolidEdge.Community.Net9" Version="1.0.1" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<Compile Remove="test\**" />
+		<None Remove="test\**" />
+		<Compile Remove="SE_SyncProp.Tests\**" />
+		<None Remove="SE_SyncProp.Tests\**" />
+		<EmbeddedResource Remove="SE_SyncProp.Tests\**" />
+		<Compile Remove="bak\**" />
+		<None Remove="tools\**" />
+		<None Remove="bak\**" />
+		<EmbeddedResource Remove="bak\**" />
+		<!-- Sprachdatei und Eigenschaftsliste: neben die EXE kopieren (vom Nutzer editierbar) und als Rückfall einbetten -->
+		<EmbeddedResource Include="SE_SyncProp.lang.json" LogicalName="SE_SyncProp.lang.json" />
+		<None Include="SE_SyncProp.lang.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+		<EmbeddedResource Include="SE_Dateieinstellungen.csv" LogicalName="SE_Dateieinstellungen.csv" />
+		<None Include="SE_Dateieinstellungen.csv" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+	</ItemGroup>
+
+</Project>
